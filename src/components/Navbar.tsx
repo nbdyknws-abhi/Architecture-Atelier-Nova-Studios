@@ -137,10 +137,23 @@ export const Navbar: React.FC = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={toggleMenu}
-            className="md:hidden text-bone focus:outline-none hover:text-accent transition-colors duration-300 z-50 p-2"
+            className="relative w-10 h-10 flex items-center justify-center md:hidden text-bone focus:outline-none hover:text-accent transition-colors duration-300 z-50"
             aria-label="Toggle navigation menu"
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <motion.div
+              animate={{ rotate: isOpen ? 90 : 0, opacity: isOpen ? 0 : 1 }}
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
+              className="absolute"
+            >
+              <Menu className="w-6 h-6" />
+            </motion.div>
+            <motion.div
+              animate={{ rotate: isOpen ? 0 : -90, opacity: isOpen ? 1 : 0 }}
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
+              className="absolute"
+            >
+              <X className="w-6 h-6" />
+            </motion.div>
           </button>
         </div>
       </motion.nav>

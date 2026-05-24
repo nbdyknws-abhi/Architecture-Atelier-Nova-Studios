@@ -43,24 +43,26 @@ export const ProjectGalleryModal: React.FC<ProjectGalleryModalProps> = ({ isOpen
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 backdrop-blur-md select-none"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 backdrop-blur-md select-none cursor-pointer"
+          onClick={onClose}
         >
           {/* Top Bar */}
-          <div className="absolute top-0 w-full p-6 lg:p-12 flex justify-between items-center z-10">
-            <div className="flex flex-col">
-              <span className="text-[10px] tracking-superwide text-accent font-semibold">
+          <div className="absolute top-0 left-0 w-full p-6 pt-8 md:p-12 flex justify-between items-start z-[100] cursor-default pointer-events-none" onClick={(e) => e.stopPropagation()}>
+            <div className="flex flex-col pr-4 pointer-events-auto">
+              <span className="text-[10px] tracking-superwide text-accent font-semibold drop-shadow-md">
                 {project.id} // {project.location}
               </span>
-              <h2 className="font-serif text-xl md:text-3xl text-bone tracking-widest font-light mt-1">
+              <h2 className="font-serif text-xl md:text-3xl text-bone tracking-widest font-light mt-1 drop-shadow-lg">
                 {project.title}
               </h2>
             </div>
 
             <button
               onClick={onClose}
-              className="group p-3 hover:bg-white/5 rounded-full transition-colors duration-300"
+              className="pointer-events-auto flex-shrink-0 group flex items-center space-x-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 rounded-full transition-all duration-300 cursor-pointer border border-white/20 backdrop-blur-md shadow-2xl"
             >
-              <X className="w-6 h-6 text-sand group-hover:text-accent transition-colors duration-300" />
+              <span className="text-xs tracking-widest text-bone uppercase font-bold">Close</span>
+              <X className="w-5 h-5 text-bone" />
             </button>
           </div>
 
@@ -71,11 +73,12 @@ export const ProjectGalleryModal: React.FC<ProjectGalleryModalProps> = ({ isOpen
                 key={currentIndex}
                 src={project.images[currentIndex]}
                 alt={`${project.title} slide ${currentIndex + 1}`}
+                onClick={(e) => e.stopPropagation()}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full h-full object-contain max-h-full drop-shadow-2xl"
+                className="w-full h-full object-contain max-h-full drop-shadow-2xl cursor-default"
               />
             </AnimatePresence>
           </div>

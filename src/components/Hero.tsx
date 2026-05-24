@@ -57,7 +57,7 @@ export const Hero: React.FC = () => {
   }, []);
 
   // Title Animation with Letter-by-Letter stagger
-  const titleLine1 = "ARCHITECTURES";
+  const titleLine1 = "ARCHITECTURE";
   const titleLine2 = "OF SILENCE";
 
   const containerVariants = {
